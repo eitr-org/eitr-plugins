@@ -42,6 +42,10 @@
       "path": "plugins/ollama"
     },
     {
+      "id": "image-studio",
+      "path": "plugins/image-studio"
+    },
+    {
       "id": "github",
       "path": "plugins/github"
     }

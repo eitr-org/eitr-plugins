@@ -372,7 +372,7 @@ class ManifestTests(unittest.TestCase):
                 result = eitr_plugin_review.check(folder)
                 self.assertIn('Offline review transport verified.', result)
                 self.assertIn('action.py', assistant.call_args.args[0])
-        self.assertEqual(len(eitr_plugin_manifest.repository_plugins(ROOT)), 11)
+        self.assertEqual(len(eitr_plugin_manifest.repository_plugins(ROOT)), 12)
 
     def test_notes_and_visualizer_manifests_limits_and_review(self):
         import eitr_plugin_install

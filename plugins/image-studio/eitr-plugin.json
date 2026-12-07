@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 2,
+  "id": "image-studio",
+  "name": "Image Studio",
+  "author": "The Eitr project",
+  "version": "0.1.0",
+  "description": "Generate images privately on this PC with Z-Image Turbo",
+  "icon": "icon.svg",
+  "rows": [],
+  "ui": {
+    "barItems": [
+      {
+        "id": "status",
+        "title": "Image Studio",
+        "qml": "ImageStudioBarIcon.qml",
+        "panel": "panel",
+        "dataCommand": {
+          "run": "status.py",
+          "arguments": ["--bar"]
+        },
+        "refreshInterval": 5000
+      }
+    ],
+    "panels": [
+      {
+        "id": "panel",
+        "title": "Image Studio",
+        "qml": "ImageStudioPanel.qml",
+        "surface": "panel",
+        "header": false,
+        "width": 440,
+        "maxHeight": 540,
+        "dataCommand": {
+          "run": "status.py",
+          "arguments": ["--json"]
+        },
+        "refreshInterval": 2000
+      }
+    ]
+  }
+}
