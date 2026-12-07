@@ -56,6 +56,20 @@ class ImageStudioFixture(unittest.TestCase):
 
 
 class ImageStudioTests(ImageStudioFixture):
+    def test_data_folder_is_the_plugin_data_folder_and_adopts_the_old_one(self):
+        home = self.folder / 'xdg'
+        old = home / 'eitr/image-studio'
+        (old / 'models').mkdir(parents=True)
+        (old / 'models/weights.gguf').write_bytes(b'w')
+        environment = {key: value for key, value in os.environ.items() if key != 'EITR_IMAGE_STUDIO_DATA'}
+        with patch.dict(os.environ, dict(environment, XDG_DATA_HOME=str(home)), clear=True):
+            with self.studio.job(old, 'generating'):
+                self.assertEqual(self.studio.data_dir(), old.resolve())
+            current = self.studio.data_dir()
+        self.assertEqual(current, (home / 'eitr/plugin-data/image-studio').resolve())
+        self.assertFalse(old.exists())
+        self.assertEqual((current / 'models/weights.gguf').read_bytes(), b'w')
+
     def test_manifest_and_pins(self):
         sys.path.insert(0, str(ROOT.parent / 'eitr/distro/lib'))
         import eitr_plugin_manifest

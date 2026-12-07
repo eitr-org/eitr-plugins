@@ -69,13 +69,16 @@ records. The plugin starts no persistent service.
 ## Storage and removal
 
 - Runtime, models and progress live in
-  `${EITR_IMAGE_STUDIO_DATA:-$XDG_DATA_HOME/eitr/image-studio}`. When
-  `XDG_DATA_HOME` is unset, the base is `~/.local/share`.
+  `${EITR_IMAGE_STUDIO_DATA:-$XDG_DATA_HOME/eitr/plugin-data/image-studio}`.
+  When `XDG_DATA_HOME` is unset, the base is `~/.local/share`. A folder left
+  in the old `eitr/image-studio` place moves there on first use.
 - Images go in **AI Images** under your XDG Pictures directory, falling back
   to `~/Pictures/AI Images`. Set `EITR_IMAGE_STUDIO_OUTPUT` to choose another
   folder. Each `YYYY-MM-DD_HH-MM-SS_<seed>.png` has a JSON file alongside it
   containing the prompt, aspect ratio, selected size, final and generated
   dimensions, whether it was enlarged, seed, model and generation time.
+- Removing the plugin shows the data folder's size and asks whether to delete
+  it too; keep it to reinstall later without downloading the models again.
 - To reclaim the model space, finish or cancel the current job and remove the
   `models/` subdirectory in the data folder. Remove the whole data folder
   to clear the extracted runtime and progress too. Images live separately.

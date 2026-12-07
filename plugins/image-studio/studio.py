@@ -31,8 +31,26 @@ def install_signal_handlers():
 
 
 def data_dir():
-    return Path(os.environ.get('EITR_IMAGE_STUDIO_DATA') or
-                Path(os.environ.get('XDG_DATA_HOME') or Path.home() / '.local/share') / 'eitr/image-studio').resolve()
+    """Eitr's data folder for this plugin, which plugin removal offers to delete."""
+    override = os.environ.get('EITR_IMAGE_STUDIO_DATA')
+    if override:
+        return Path(override).resolve()
+    base = Path(os.environ.get('XDG_DATA_HOME') or Path.home() / '.local/share') / 'eitr'
+    return adopt_old_folder(base / 'image-studio', base / 'plugin-data/image-studio').resolve()
+
+
+def adopt_old_folder(old, current):
+    """Version 0.1.0 kept its models in eitr/image-studio: move them, unless a job is using them."""
+    if current.exists() or old.is_symlink() or not old.is_dir():
+        return current
+    if active(old):
+        return old
+    try:
+        current.parent.mkdir(parents=True, exist_ok=True)
+        old.rename(current)
+    except OSError:
+        return old
+    return current
 
 
 def output_dir():
